@@ -2,6 +2,9 @@
 import mongoose from "mongoose";
 import cors from "cors"
 import cookieParser from "cookie-parser"
+import dotenv from "dotenv";
+
+dotenv.config();
 import express from "express";
 import authRouter from  "./Routes/authRouter.js"
 import orderRouter from "./Routes/orderRouter.js";
@@ -29,7 +32,7 @@ app.use(errorMiddleware)
 //mongoose.connect("mongodb+srv://rubabpakeeza436:rubabkhan12345@cluster0.prvbc.mongodb.net/Product").then(()=>{
    // console.log("DB is running")
   //})mongodb+srv://chohanfatima1231_db_user:<db_password>@cluster0.wlsw8yc.mongodb.net/Backened
-  mongoose.connect('mongodb+srv://rubabpakeeza436:rubabkhan12345@cluster0.prvbc.mongodb.net/new').then(()=>{
+  mongoose.connect(process.env.MONGO_URI).then(()=>{
     console.log("DB is running")
   })
 
