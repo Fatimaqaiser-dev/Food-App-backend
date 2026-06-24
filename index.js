@@ -26,17 +26,15 @@ app.use("/api/orders", orderRouter);
 app.use("/api/reviews", reviewRouter);
 
 app.use(errorMiddleware)
-//Mounting Product Router
 
-//Connecting to MongoDB
-//mongoose.connect("mongodb+srv://rubabpakeeza436:rubabkhan12345@cluster0.prvbc.mongodb.net/Product").then(()=>{
-   // console.log("DB is running")
-  //})mongodb+srv://chohanfatima1231_db_user:<db_password>@cluster0.wlsw8yc.mongodb.net/Backened
+
+
+  
   mongoose.connect(process.env.MONGO_URI).then(()=>{
     console.log("DB is running")
   })
 
-//Starting Express Server
+
 app.listen(4000, () => {
     console.log("Server is running");
   });
